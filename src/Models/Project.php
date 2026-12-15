@@ -87,7 +87,7 @@ class Project extends Database
     $queryExecute = $this->db->prepare("SELECT * FROM project WHERE student_id = :student_id");
     $queryExecute->bindValue(':student_id', $student_id, PDO::PARAM_INT);
     $queryExecute->execute();
-    $data = $queryExecute->fetch(PDO::FETCH_ASSOC);
+    $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 
     return $data ?: null;
   }

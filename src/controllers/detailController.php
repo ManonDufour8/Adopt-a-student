@@ -5,43 +5,41 @@ use Models\Project;
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
-$title = 'Projet introuvable';
-$description = '';
-$studentName = '';
+$students = null;
+$projects = [];
+$fullName = 'Étudiant introuvable';
+$hook_sentence = '';
+$resume = '';
+$portfolio_url = '';
+$cv_picture = '';
+$student_picture = '';
 
 if ($id > 0) {
     $studentModel = new Student();
-    $student = $studentModel->getById($id);
-    $fullName = $student ? $student['full_name'] : 'Étudiant introuvable';
-    $hook_sentence = $student ? $student['hook_sentence'] : '';
-    $resume = $student ? $student['resume'] : '';
-    $portfolio_url = $student ? $student['portfolio_url'] : '';
-    $cv_picture = $student ? $student['cv_picture'] : '';
+    $students = $studentModel->getById($id);
+
+    if ($students) {
+        $fullName = $students['full_name'] ?? '';
+        $hook_sentence = $students['hook_sentence'] ?? '';
+        $resume = $students['resume'] ?? '';
+        $portfolio_url = $students['portfolio_url'] ?? '';
+        $cv_picture = $students['cv_picture'] ?? '';
+        $student_picture = $students['student_picture'] ?? '';
+    } else {
+        $fullName = 'Étudiant introuvable';
+    }
 
     $projectModel = new Project();
-    $project = $projectModel->getByStudentId($id);
-    $title = $project ? $project['title'] : '';
-    $creation_date = $project ? $project['creation_date'] : '';
-    $publication_date = $project ? $project['publication_date'] : '';
-    $description = $project ? $project['description'] : '';
-    $project_picture = $project ? $project['project_picture'] : '';
-    $project_url = $project ? $project['project_url'] : '';
-    $github_url = $project ? $project['github_url'] : '';
-} else {
-    $fullName = 'Étudiant introuvable';
+    $projects = $projectModel->getByStudentId($id) ?: [];
 }
 
 renderView('detail', [
+    'students' => $students,
+    'projects' => $projects,
     'fullName' => $fullName,
     'hook_sentence' => $hook_sentence,
     'resume' => $resume,
     'portfolio_url' => $portfolio_url,
     'cv_picture' => $cv_picture,
-    'title' => $title,
-    'creation_date' => $creation_date,
-    'publication_date' => $publication_date,
-    'description' => $description,
-    'project_picture' => $project_picture,
-    'project_url' => $project_url,
-    'github_url' => $github_url,
+    'student_picture' => $student_picture,
 ]);
