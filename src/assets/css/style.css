@@ -1,24 +1,28 @@
 * {
-	margin: 0;
-	padding: 0;
-}
-
-*{
     margin: 0;
 }
 
-:root{
-    --backgroundnav: #391C7D;
+:root {
+    --dev: #1C4E6D;
+    --dev__dark: #0B324A;
+    --details: #313030;
 }
 
-a{
+.manrope {
+    font-family: "Manrope", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+a {
     text-decoration: none;
+    height: 2rem;
 }
 
 .header {
     height: 6rem;
     width: 100%;
-    background-color: var(--backgroundnav);
+    background-color: var(--dev);
     display: flex;
     align-items: center;
 
@@ -63,4 +67,166 @@ a{
 .lamanuphonelogo {
     height: 3.5rem;
     width: 3.5rem;
+}
+
+.lamanupc {
+    display: none;
+}
+
+.nav__text {
+    display: none;
+}
+
+
+.footer {
+    background-color: var(--dev);
+    color: #EDE6F0;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.2rem;
+}
+
+.footer__block {
+    align-items: center;
+}
+
+.footer__slogan {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.footer__logo {
+    width: 15rem;
+    max-width: 100%;
+    display: flex;
+}
+
+.footer__text {
+    font-weight: 300;
+    color: #A9B29B;
+}
+
+
+.footer__title {
+    margin-bottom: 0.5rem;
+    font-size: x-small;
+    font-weight: 700;
+    color: #B8A9D9;
+}
+
+.footer__big {
+    font-size: large;
+    font-weight: 700;
+    color: white;
+}
+
+.footer__small {
+    margin: 0.5rem;
+    font-size: small;
+    font-weight: 300;
+    color: #A9B29B;
+}
+
+.footer__social {
+    margin-top: 1rem;
+    gap: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer__icon {
+    height: 2rem;
+    width: 2rem;
+}
+
+
+
+
+@media (min-width: 768px) {
+
+    .lamanuphone {
+        display: none;
+    }
+
+    .lamanupc {
+        display: block;
+        margin: 1rem 2rem;
+    }
+
+    .lamanupclogo {
+        height: 4rem;
+        width: auto;
+    }
+
+    .icon__tel {
+        display: none;
+    }
+
+    .icon:hover {
+        opacity: 0.6;
+    }
+
+    .nav__text {
+        display: block;
+        color: white;
+        font-weight: 700;
+        font-size: medium;
+        align-items: center;
+    }
+
+    .nav__text:hover {
+        opacity: 0.6;
+    }
+
+    .nav__icon {
+        width: auto;
+        margin: 0 auto;
+        gap: 2rem;
+    }
+
+    .nav__account {
+        margin-right: 2rem;
+    }
+
+    .footer {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: 4rem;
+        align-items: flex-start;
+    }
+
+    .footer__slogan,
+    .footer__text {
+        width: 100%;
+    }
+
+    .footer__logo {
+        margin: 0 calc(50% - 7.5rem);
+    }
+
+    .footer__block {
+        flex: 1;
+    }
+
+    .footer__icon:hover {
+        opacity: 0.6;
+    }
+
+
+}
+
+@media (max-width: 400px) {
+    .nav__icon {
+        width: auto;
+        gap: 0.5rem;
+    }
+
+    .lamanuphone {
+        margin: 0.5rem;
+    }
 }
