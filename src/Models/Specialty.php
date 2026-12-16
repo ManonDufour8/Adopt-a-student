@@ -31,4 +31,21 @@ class Specialty extends Database
     }
     $this->specialty_name = htmlspecialchars($value);
   }
+
+  public function getAllSpecialties(): array {
+    $queryExecute = $this->db->prepare("SELECT * FROM specialty");
+    $queryExecute->execute();
+    $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+
+    return $data;
+  }
+  
+  public function getSpecialtyById(int $specialty_id): array {
+    $queryExecute = $this->db->prepare("SELECT * FROM specialty WHERE `specialty_id` = :specialty_id");
+    $queryExecute->bindValue(':specialty_id', $specialty_id, PDO::PARAM_INT);
+    $queryExecute->execute();
+    $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+
+    return $data;
+  }
 }

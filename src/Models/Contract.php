@@ -31,4 +31,21 @@ class Contract extends Database
     }
     $this->contract_name = htmlspecialchars($value);
   }
+
+  public function getAllContracts(): array {
+    $queryExecute = $this->db->prepare("SELECT * FROM contract");
+    $queryExecute->execute();
+    $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+
+    return $data;
+  }
+  
+  public function getContractById(int $contract_id): array {
+    $queryExecute = $this->db->prepare("SELECT * FROM contract WHERE `contract_id` = :contract_id");
+    $queryExecute->bindValue(':contract_id', $contract_id, PDO::PARAM_INT);
+    $queryExecute->execute();
+    $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+
+    return $data;
+  }
 }
