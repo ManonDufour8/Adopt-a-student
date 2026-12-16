@@ -1,21 +1,17 @@
 <?php
 
 use Models\Project;
-use Models\Skill;
+
+$specialty = '';
+if (!empty($_GET['specialty'])) {
+	$specialty = trim($_GET['specialty']);
+}
 
 $projectModel = new Project();
-$projects = $projectModel->getAllProjects() ?: [];
+$projects = $projectModel->getAllProjects($specialty) ?: [];
 
-$skillModel = new Skill();
-
-foreach ($projects as &$project) {
-    $studentId = (int) ($project['student_id'] ?? 0);
-    $skillsForStudent = $studentId > 0 ? $skillModel->getSkillsByStudentId($studentId) : [];
-
-    $project['skill_name'] = $skillsForStudent[0]['skill_name'] ?? '';
-}
-unset($project);
 
 renderView('projects-feed', [
     'projects' => $projects,
+    'specialty' => $specialty
 ]);
