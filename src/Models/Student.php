@@ -139,19 +139,27 @@ class Student extends Database
     $param = [];
     if (!empty($contract)) {
       $sql .= " AND contract.contract_name = :contract";
-      $param[":contract"] = $contract; 
+      $param[":contract"] = $contract;
     }
     if (!empty($level)) {
       $sql .= " AND level.level_name = :level";
-      $param[":level"] = $level; 
+      $param[":level"] = $level;
     }
     if (!empty($specialty)) {
       $sql .= " AND specialty.specialty_name = :specialty";
-      $param[":specialty"] = $specialty; 
+      $param[":specialty"] = $specialty;
     }
     $queryExecute = $this->db->prepare($sql);
     $queryExecute->execute($param);
     $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+
+    return $data;
+  }
+
+  public function getRandomStudent(): ?array{
+    $queryExecute = $this->db->prepare("SELECT student.*, level.level_name, specialty.specialty_name, contract.contract_name FROM student LEFT JOIN level ON student.level_id = level.level_id LEFT JOIN specialty ON student.specialty_id = specialty.specialty_id LEFT JOIN contract ON student.contract_id = contract.contract_id ORDER BY RAND() LIMIT 1");
+    $queryExecute->execute();
+    $data = $queryExecute->fetch(PDO::FETCH_ASSOC);
 
     return $data;
   }
