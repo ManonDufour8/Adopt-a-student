@@ -32,4 +32,12 @@ class Skill extends Database{
 
     return $data;
   }
+
+  public function getAllSkills(): array {
+    $queryExecute = $this->db->prepare("SELECT * FROM skill");
+    $queryExecute->execute();
+    $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+
+    return $data;
+  }
 }
