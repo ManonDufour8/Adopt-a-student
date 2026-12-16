@@ -2,6 +2,7 @@
 
 use Models\Student;
 use Models\Project;
+use Models\Skill;
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
@@ -13,6 +14,16 @@ $resume = '';
 $portfolio_url = '';
 $cv_picture = '';
 $student_picture = '';
+
+
+$skillModel = new Skill();
+$projectsList = [];
+
+foreach ($projects as $project) {
+    $project['skills'] = $skillModel->getSkillsByProjectId($project['project_id']);
+    $projectsList[] = $project;
+}
+
 
 if ($id > 0) {
     $studentModel = new Student();
@@ -42,4 +53,5 @@ renderView('detail', [
     'portfolio_url' => $portfolio_url,
     'cv_picture' => $cv_picture,
     'student_picture' => $student_picture,
+    'projectsList' => $projectsList
 ]);

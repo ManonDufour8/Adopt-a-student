@@ -44,7 +44,7 @@
 		</div>
 		<div>
 			<button type="submit">Filtrer</button>
-			<?php if (!empty($level) || !empty($specialty)) { ?>
+			<?php if (!empty($level) || !empty($contract)) { ?>
 				<a href="/profiles-feed">Réinitialiser</a>
 			<?php } ?>
 		</div>
