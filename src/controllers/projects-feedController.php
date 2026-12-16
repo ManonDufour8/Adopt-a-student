@@ -10,8 +10,9 @@ $skillModel = new Skill();
 
 foreach ($projects as &$project) {
     $studentId = (int) ($project['student_id'] ?? 0);
-    $skill = $studentId > 0 ? $skillModel->getSkillsByStudentId($studentId) : null;
-    $project['skill_name'] = $skill['skill_name'] ?? '';
+    $skillsForStudent = $studentId > 0 ? $skillModel->getSkillsByStudentId($studentId) : [];
+
+    $project['skill_name'] = $skillsForStudent[0]['skill_name'] ?? '';
 }
 unset($project);
 
