@@ -217,6 +217,20 @@ class Student extends Database{
     return $data;
   }
 
+  public function getRandomStudent(): ?array{
+    $queryExecute = $this->db->prepare("
+    SELECT student.*, level.level_name, specialty.specialty_name, contract.contract_name
+    FROM student
+    LEFT JOIN level ON student.level_id = level.level_id
+    LEFT JOIN specialty ON student.specialty_id = specialty.specialty_id
+    LEFT JOIN contract ON student.contract_id = contract.contract_id
+    ORDER BY RAND()
+    LIMIT 1
+    ");
+    $queryExecute->execute();
+    $data = $queryExecute->fetch(PDO::FETCH_ASSOC);
+
+    return $data;
   public function filterStudents(int $specialtyId, int $levelId = 0, int $skillId = 0, int $contractId = 0): array {
     $sql = "
       SELECT DISTINCT

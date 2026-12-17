@@ -14,28 +14,41 @@
 				</div>
 			</div>
 
-			<article class="card">
-				<div class="card__top">
-					<span class="card__badge">Profil à découvrir</span>
-					<span class="card__pill">B2</span>
-				</div>
+			<?php if (!empty($student)): ?>
+				<article class="card">
+					<div class="card__top">
+						<span class="card__badge">Profil à découvrir</span>
+						<?php if (!empty($student['level_name'])): ?>
+							<span class="card__pill"><?= htmlspecialchars($student['level_name']) ?></span>
+						<?php endif; ?>
+					</div>
 
-				<div class="card__body">
-					<div class="card__header">
-						<img class="card__avatar" src="/assets/image/pngegg.png" alt="Photo de Manon Dufour">
-						<div class="card__identity">
-							<h2 class="card__name">Manon Dufour</h2>
-							<p class="card__specialty">Développement Web</p>
+					<div class="card__body">
+						<div class="card__header">
+							<img class="card__avatar" src="/assets/image/<?= htmlspecialchars($student['student_picture'] ?? '') ?>" alt="Photo de <?= htmlspecialchars($student['full_name'] ?? 'Étudiant') ?>">
+							<div class="card__identity">
+								<h2 class="card__name"><?= htmlspecialchars($student['full_name'] ?? '') ?></h2>
+								<p class="card__specialty"><?= htmlspecialchars($student['specialty_name'] ?? 'Non renseignée') ?></p>
+							</div>
+						</div>
+
+						<p class="card__text"><?= htmlspecialchars($student['hook_sentence'] ?? '') ?></p>
+
+						<div class="card__footer">
+							<a href="/detail?id=<?= (int) $student['student_id'] ?>" class="btn btn--blue card__btn">En savoir plus</a>
 						</div>
 					</div>
-
-					<p class="card__text">Fiabilité technique et réactivité pour faire avancer vos chantiers web.</p>
-
-					<div class="card__footer">
-						<a href="/detail?id=4" class="btn btn--blue card__btn">En savoir plus</a>
+				</article>
+			<?php else: ?>
+				<article class="card">
+					<div class="card__top">
+						<span class="card__badge">Profil à découvrir</span>
 					</div>
-				</div>
-			</article>
+					<div class="card__body">
+						<p class="card__text">Aucun étudiant disponible pour le moment.</p>
+					</div>
+				</article>
+			<?php endif; ?>
 		</div>
 	</section>
 </div>
