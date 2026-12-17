@@ -2,6 +2,21 @@
     margin: 0;
 }
 
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.header,
+.footer {
+    flex-shrink: 0;
+}
+
 :root {
     --dev: #1C4E6D;
     --dev__dark: #0B324A;
@@ -16,7 +31,10 @@
 
 a {
     text-decoration: none;
-    height: 2rem;
+}
+
+.nav a {
+  height: 2rem;
 }
 
 .header {
