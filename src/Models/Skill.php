@@ -25,11 +25,30 @@ class Skill extends Database{
   }
 
   public function getSkillsByStudentId(int $studentId): array {
-    $queryExecute = $this->db->prepare("SELECT sk.skill_id, sk.skill_name FROM student st INNER JOIN skill sk ON st.skill_id = sk.skill_id WHERE st.student_id = :student_id LIMIT 1");
+    $queryExecute = $this->db->prepare("
+      SELECT skill.skill_id, skill.skill_name
+      FROM student_skill
+      INNER JOIN skill ON student_skill.skill_id = skill.skill_id
+      WHERE student_skill.student_id = :student_id
+    ");
     $queryExecute->bindValue(':student_id', $studentId, PDO::PARAM_INT);
     $queryExecute->execute();
     $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
-
+  
+    return $data;
+  }
+  
+  public function getSkillsByProjectId(int $projectId): array {
+    $queryExecute = $this->db->prepare("
+      SELECT skill.skill_id, skill.skill_name
+      FROM project_skill
+      INNER JOIN skill ON project_skill.skill_id = skill.skill_id
+      WHERE project_skill.project_id = :project_id
+    ");
+    $queryExecute->bindValue(':project_id', $projectId, PDO::PARAM_INT);
+    $queryExecute->execute();
+    $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+  
     return $data;
   }
 }
