@@ -231,6 +231,7 @@ class Student extends Database{
     $data = $queryExecute->fetch(PDO::FETCH_ASSOC);
 
     return $data;
+  }
   public function filterStudents(int $specialtyId, int $levelId = 0, int $skillId = 0, int $contractId = 0): array {
     $sql = "
       SELECT DISTINCT
