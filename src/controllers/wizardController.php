@@ -21,27 +21,44 @@ $error = [];
 $students = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $specialtyId = filter_input(INPUT_POST, 'research', FILTER_VALIDATE_INT);
-    $levelId = filter_input(INPUT_POST, 'level', FILTER_VALIDATE_INT);
-    $skillId = filter_input(INPUT_POST, 'skill', FILTER_VALIDATE_INT);
-    $contractId = filter_input(INPUT_POST, 'contract', FILTER_VALIDATE_INT);
+    try {
+        $studentModel->setSpecialtyId($_POST['research'] ?? '');
+    } catch (\Exception $e) {
+        $error['research'] = $e->getMessage();
+    }
 
-    if (!$specialtyId) {
-        $error['research'] = "La spécialité est requise .";
+    try {
+        $studentModel->setSkillId($_POST['skill'] ?? '');
+    } catch (\Exception $e) {
+        $error['skill'] = $e->getMessage();
     }
-    if (!$levelId) {
-        $error['level'] = "Le niveau est requis.";
+
+    try {
+        $studentModel->setLevelId($_POST['level'] ?? '');
+    } catch (\Exception $e) {
+        $error['level'] = $e->getMessage();
     }
-    if (!$skillId) {
-        $error['skill'] = "La compétence est requise.";
-    }
-    if (!$contractId) {
-        $error['contract'] = "Le contrat est requis.";
+
+    try {
+        $studentModel->setContractId($_POST['contract'] ?? '');
+    } catch (\Exception $e) {
+        $error['contract'] = $e->getMessage();
     }
 
     if (empty($error)) {
         try {
-            $students = $studentModel->filterStudents($specialtyId, $levelId, $skillId, $contractId);
+            $rawStudents = $studentModel->filterStudents(
+                $studentModel->getSpecialtyId(),
+                $studentModel->getLevelId(),
+                $studentModel->getSkillId(),
+                $studentModel->getContractId()
+            );
+
+            $students = [];
+            foreach ($rawStudents as $student) {
+                $student['skills'] = $skillModel->getSkillsByStudentId((int) $student['student_id']);
+                $students[] = $student;
+            }
         } catch (\Exception $e) {
             $error['global'] = $e->getMessage();
         }

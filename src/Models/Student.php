@@ -116,6 +116,46 @@ class Student extends Database{
     }
     $this->cv_url = htmlspecialchars($value);
   }
+  public function setSpecialtyId($value): void
+  {
+    if (empty($value) || (int) $value <= 0) {
+      throw new Exception("Veuillez choisir ce que vous cherchez à faire.");
+    }
+    $this->specialty_id = (int) $value;
+  }
+  public function setLevelId($value): void
+  {
+    if (empty($value)) {
+      $this->level_id = 0;
+      return;
+    }
+    if ((int) $value <= 0) {
+      throw new Exception("Le niveau est invalide.");
+    }
+    $this->level_id = (int) $value;
+  }
+  public function setSkillId($value): void
+  {
+    if (empty($value)) {
+      $this->skill_id = 0;
+      return;
+    }
+    if ((int) $value <= 0) {
+      throw new Exception("La compétence est invalide.");
+    }
+    $this->skill_id = (int) $value;
+  }
+  public function setContractId($value): void
+  {
+    if (empty($value)) {
+      $this->contract_id = 0;
+      return;
+    }
+    if ((int) $value <= 0) {
+      throw new Exception("Le contrat est invalide.");
+    }
+    $this->contract_id = (int) $value;
+  }
 
   public function getById(int $student_id): ?array
   {
@@ -177,15 +217,53 @@ class Student extends Database{
     return $data;
   }
 
-  public function filterStudents(int $specialtyId, int $levelId, int $skillId, int $contractId): array {
-    $queryExecute = $this->db->prepare("SELECT st.student_id, st.full_name, st.student_picture, st.hook_sentence, st.resume,st.portfolio_url, st.cv_picture, sp.specialty_name, lv.level_name, sk.skill_name, ct.contract_name FROM student st INNER JOIN specialty sp ON st.specialty_id = sp.specialty_id INNER JOIN level lv ON st.level_id = lv.level_id INNER JOIN skill sk ON st.skill_id = sk.skill_id INNER JOIN contract ct ON st.contract_id = ct.contract_id WHERE st.specialty_id = :specialty_id AND st.level_id = :level_id AND st.skill_id = :skill_id AND st.contract_id = :contract_id ORDER BY st.student_id DESC");
+  public function filterStudents(int $specialtyId, int $levelId = 0, int $skillId = 0, int $contractId = 0): array {
+    $sql = "
+      SELECT DISTINCT
+        student.student_id,
+        student.full_name,
+        student.student_picture,
+        student.hook_sentence,
+        student.resume,
+        student.portfolio_url,
+        specialty.specialty_name,
+        level.level_name,
+        contract.contract_name
+      FROM student
+      INNER JOIN specialty ON student.specialty_id = specialty.specialty_id
+      INNER JOIN level ON student.level_id = level.level_id
+      INNER JOIN contract ON student.contract_id = contract.contract_id
+      LEFT JOIN student_skill ON student.student_id = student_skill.student_id
+      WHERE 1=1
+    ";
 
-    $queryExecute->bindValue(':specialty_id', $specialtyId, PDO::PARAM_INT);
-    $queryExecute->bindValue(':level_id', $levelId, PDO::PARAM_INT);
-    $queryExecute->bindValue(':skill_id', $skillId, PDO::PARAM_INT);
-    $queryExecute->bindValue(':contract_id', $contractId, PDO::PARAM_INT);
-    $queryExecute->execute();
+    $param = [];
+
+    if ($specialtyId > 0) {
+      $sql .= " AND student.specialty_id = :specialty_id";
+      $param[':specialty_id'] = $specialtyId;
+    }
+
+    if ($levelId > 0) {
+      $sql .= " AND student.level_id = :level_id";
+      $param[':level_id'] = $levelId;
+    }
+
+    if ($skillId > 0) {
+      $sql .= " AND student_skill.skill_id = :skill_id";
+      $param[':skill_id'] = $skillId;
+    }
+
+    if ($contractId > 0) {
+      $sql .= " AND student.contract_id = :contract_id";
+      $param[':contract_id'] = $contractId;
+    }
+
+    $sql .= " ORDER BY student.student_id DESC";
+
+    $queryExecute = $this->db->prepare($sql);
+    $queryExecute->execute($param);
 
     return $queryExecute->fetchAll(PDO::FETCH_ASSOC);
-}
+  }
 }
