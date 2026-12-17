@@ -1,6 +1,6 @@
 <footer class="footer manrope">
         <p class="footer__slogan">WE GROW, WE CREATE</p>
-        <img class="footer__logo" src="assets/img/brand/Logo_La_Manu_blanc_sans_baseline2x.png" alt="La Manu">
+        <img class="footer__logo" src="../assets/image/brand/Logo_La_Manu_blanc_sans_baseline2x.png" alt="La Manu">
         <p class="footer__text">Ecole supérieure des métiers du numérique</p>
 
         <div class="footer__block">

@@ -13,7 +13,7 @@ class Student extends Database
   private string $resume;
   private string $hook_sentence;
   private string $portfolio_url;
-  private string $cv_picture;
+  private string $cv_url;
   private int $specialty_id;
   private int $level_id;
   private int $skill_id;
@@ -45,7 +45,7 @@ class Student extends Database
   }
   public function getCvPicture(): string
   {
-    return $this->cv_picture;
+    return $this->cv_url;
   }
   public function getSpecialtyId(): int
   {
@@ -115,7 +115,7 @@ class Student extends Database
     if (empty($value)) {
       throw new Exception("Le CV est requis");
     }
-    $this->cv_picture = htmlspecialchars($value);
+    $this->cv_url = htmlspecialchars($value);
   }
 
   public function getById(int $student_id): ?array
@@ -143,6 +143,8 @@ class Student extends Database
       LEFT JOIN level ON student.level_id = level.level_id
       LEFT JOIN specialty ON student.specialty_id = specialty.specialty_id
       WHERE student.student_id != :student_id
+      ORDER BY RAND()
+      LIMIT 2
     ");
     $queryExecute->bindValue(":student_id", $student_id, PDO::PARAM_INT);
     $queryExecute->execute();

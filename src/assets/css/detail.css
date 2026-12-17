@@ -55,6 +55,10 @@ html {
     max-width: 25rem;
 }
 
+.othersproject .project__actions {
+  margin-top: 1.5rem;
+}
+
 .student__detail__back {
     margin-top: -5rem;
     border-radius: 1rem;
@@ -279,7 +283,7 @@ html {
 }
 
 .project__list {
-    margin-left: 1.25rem;
+    padding-left: 1rem;
 }
 
 .project__txt {
@@ -315,7 +319,7 @@ html {
 
 .btn {
     padding: 0.45rem 0.95rem;
-    border-radius: 1rem;
+    border-radius: 0.5rem;
     background-color: var(--dev);
     border: 2px solid var(--dev);
     color: white;
@@ -377,7 +381,7 @@ html {
 .btn-back {
     margin-top: 2rem;
     padding: 0.65rem 1.4rem;
-    border-radius: 1rem;
+    border-radius: 0.5rem;
     background-color: var(--dev__dark);
     color: white;
     font-size: 0.9rem;

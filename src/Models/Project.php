@@ -106,12 +106,14 @@ class Project extends Database
     return $data ?: null;
   }
 
-  public function getOtherProjects(int $student_id, int $limit = 2): array {
+  public function getOtherProjects(int $student_id): array {
     $queryExecute = $this->db->prepare("
       SELECT project.*, specialty.specialty_name
       FROM project
       LEFT JOIN specialty ON project.specialty_id = specialty.specialty_id
       WHERE project.student_id != :student_id
+      ORDER BY RAND()
+      LIMIT 2
     ");
     $queryExecute->bindValue(':student_id', $student_id, PDO::PARAM_INT);
     $queryExecute->execute();

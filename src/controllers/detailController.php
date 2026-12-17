@@ -17,15 +17,6 @@ $otherProjects = [];
 $fullName = 'Étudiant introuvable';
 
 
-$skillModel = new Skill();
-$projectsList = [];
-
-foreach ($projects as $project) {
-    $project['skills'] = $skillModel->getSkillsByProjectId($project['project_id']);
-    $projectsList[] = $project;
-}
-
-
 if ($id > 0) {
     $studentModel = new Student();
     $students = $studentModel->getById($id);
@@ -44,13 +35,10 @@ if ($id > 0) {
             $projects[] = $project;
         }
 
-        $otherStudents = $studentModel->getOtherStudents($id, 2);
+        $otherStudents = $studentModel->getOtherStudents($id);
 
-        $rawOtherProjects = $projectModel->getOtherProjects($id, 2);
-        foreach ($rawOtherProjects as $otherProject) {
-            $otherProject['skills'] = $skillModel->getSkillsByProjectId((int) $otherProject['project_id']);
-            $otherProjects[] = $otherProject;
-        }
+        $otherProjects = $projectModel->getOtherProjects($id);
+
     }
 }
 
