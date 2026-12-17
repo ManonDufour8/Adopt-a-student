@@ -16,6 +16,7 @@ class Project extends Database
   private string $project_url;
   private string $github_url;
   private int $skill_id;
+  private int $specialty_id;
   private int $student_id;
 
   public function getProjectId(): int{return $this->project_id;}
@@ -27,6 +28,7 @@ class Project extends Database
   public function getProjectUrl(): string{return $this->project_url;}
   public function getGithubUrl(): string{return $this->github_url;}
   public function getSkillId(): string{return $this->skill_id;}
+  public function getSpecialtyId(): string{return $this->specialty_id;}
   public function getStudentId(): int{return $this->student_id;}
 
   public function setProjectPicture(string $value): void{
@@ -75,20 +77,47 @@ class Project extends Database
     $this->github_url = htmlspecialchars($value);
   }
 
-  public function getAllProjects(): array {
-    $queryExecute = $this->db->prepare("SELECT * FROM project");
-    $queryExecute->execute();
+  public function getAllProjects($specialty = ""): array {
+    $sql = "SELECT * FROM project INNER JOIN specialty ON project.specialty_id = specialty.specialty_id";
+    $param = [];
+    if (!empty($specialty)) {
+      $sql .= " AND specialty.specialty_name = :specialty";
+
+      $param[":specialty"] = $specialty;
+    }
+    $queryExecute = $this->db->prepare($sql);
+    $queryExecute->execute($param);
     $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 
     return $data;
   }
 
   public function getByStudentId(int $student_id): ?array {
-    $queryExecute = $this->db->prepare("SELECT * FROM project WHERE student_id = :student_id");
+    $queryExecute = $this->db->prepare("
+      SELECT project.*, specialty.specialty_name
+      FROM project
+      LEFT JOIN specialty ON project.specialty_id = specialty.specialty_id
+      WHERE project.student_id = :student_id
+    ");
     $queryExecute->bindValue(':student_id', $student_id, PDO::PARAM_INT);
     $queryExecute->execute();
     $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 
     return $data ?: null;
+  }
+
+  public function getOtherProjects(int $student_id): array {
+    $queryExecute = $this->db->prepare("
+      SELECT project.*, specialty.specialty_name
+      FROM project
+      LEFT JOIN specialty ON project.specialty_id = specialty.specialty_id
+      WHERE project.student_id != :student_id
+      ORDER BY RAND()
+      LIMIT 2
+    ");
+    $queryExecute->bindValue(':student_id', $student_id, PDO::PARAM_INT);
+    $queryExecute->execute();
+
+    return $queryExecute->fetchAll(PDO::FETCH_ASSOC);
   }
 }
