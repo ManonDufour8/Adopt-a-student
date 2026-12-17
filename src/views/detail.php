@@ -1,143 +1,210 @@
-<?php ob_start()?>
+<?php ob_start(); ?>
 
-	<p>Date de création : <?= $project['creation_date'] ?></p>
-	<p>Date de publication : <?= $project['publication_date'] ?></p>
+<div class="student">
+	<?php if (empty($students)): ?>
+		<div class="detail__empty">
+			<h1>Étudiant introuvable</h1>
+			<p>Ce profil n'existe pas.</p>
+			<a href="/profiles-feed" class="btn-back">Retour aux profils</a>
+		</div>
+	<?php else: ?>
+		<div class="banner__student"></div>
 
-	<h3>Informations supplémentaires :</h3>
-	<p>URL du projet : <?= $project['project_url'] ?></p>
+		<div class="student__detail__back">
+			<div class="student__card">
+				<img class="student__pfp" src="/assets/image/<?= htmlspecialchars($students['student_picture']) ?>" alt="Photo de <?= htmlspecialchars($fullName) ?>">
 
-
-    <main class="student">
-
-        <div class="banner__student">
-            <img class="banner__student__img" src="assets/img/brand/uiiiiiiiiiia.png" alt="">
-        </div>
-
-        <div class="student__detail__back">
-            <div class="student__detail__backgrond">
-                <img class="student__pfp" src="assets/img/brand/uiiiiiiiiiia.png" alt="Photo de : <?= $students['full_name'] ?>">
-                <div class="student__detail__background__top">
-                    <div class="student__name">
-                        <p class="student__name__txt"><?= $fullName ?></p>
-                        <p class="student__speciality">Profil Developpeur</p>
-                    </div>
-                    <div class="filter__category">
-                        <div class="year">Bachelor 1</div>
-                    </div>
-                </div>
-                <p class="hook"><?= $students['hook_sentence'] ?></p>
-                <div class="description">
-                    <p class="description__title">Description :</p>
-                    <p class="description__txt"><?= $students['resume'] ?></p>
-                </div>
-            </div>
-
-            <div class="description description__full">
-                <p class="skills__title">Compétences :</p>
-                <div class="tags">
-                    <span class="tag">Développeur Web</span>
-                    <span class="tag">Front Developpement</span>
-                    <span class="tag">Back-end</span>
-                </div>
-            </div>
-
-            <div class="description description__full">
-                <p class="skills__title">Logiciels Utilisés</p>
-                <div class="tags">
-                    <span class="tag">Visual Studio Code</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">Github</span>
-                    <span class="tag tag__pink">Blender</span>
-                </div>
-            </div>
-
-            <div class="description description__full">
-                <p class="skills__title">Recherches :</p>
-                <p class="skills__txt">Recherches de stage 2 Mois</p>
-                <p class="skills__txt">Recherche de stage 4 Mois</p>
-            </div>
-
-            <div class="description description__full">
-                <p class="skills__title">Informations Complémentaires :</p>
-                <p class="skills__txt"><?= $students['portfolio_url'] ?></p>
-				<div class="skills__txt">
-					<img src="" alt="CV de : <?= $students['full_name'] ?>">
+				<div class="student__card__top">
+					<div class="student__name">
+						<h1 class="student__name__txt"><?= htmlspecialchars($fullName) ?></h1>
+						<p class="student__speciality"><?= htmlspecialchars($students['specialty_name'] ?? 'Non renseignée') ?></p>
+					</div>
+					<div class="filter__category">
+						<?php if (!empty($students['level_name'])): ?>
+							<span class="year"><?= htmlspecialchars($students['level_name']) ?></span>
+						<?php endif; ?>
+						<?php if (!empty($students['contract_name'])): ?>
+							<span class="category"><?= htmlspecialchars($students['contract_name']) ?></span>
+						<?php endif; ?>
+					</div>
 				</div>
-            </div>
-        </div>
-	<?php foreach ($projects as $project) { ?>
-        <section class="hero">
-            <h2 class="section__title">Projets</h2>
-            <article class="project">
-                <div class="project__img">
-					<img src="" alt="Projet : <?= $project['title'] ?>">
-				</div>
-                <div class="project__body">
-                    <div class="project__top">
-                        <p class="project__name"><?= $project['title'] ?></p>
-                        <div class="project__tags">
-                            <span class="year year__wide">Développement Web</span>
-                            <span class="year">Bachelor 1</span>
-                        </div>
-                    </div>
-                    <p class="project__title">Compétences</p>
-                    <ul class="project__list">
-                        <li class="project__txt">Codage HTML/CSS</li>
-                        <li class="project__txt">JavaScript</li>
-                        <li class="project__txt">PHP</li>
-                    </ul>
-                    <p class="project__title">Description :</p>
-                    <p class="project__txt"><?= $project['description'] ?></p>
-                    <a href="<?= $project['github_url'] ?>" class="btn">Voir Le GitHub</a>
-                </div>
-            </article>
-        </section>
-		<?php } ?>
-        <section class="section">
-            <h2 class="section__title">Nos Collaborateurs</h2>
-            <div class="collab manrope">
-                <img class="collab__pfp" src="assets/img/brand/uiiiiiiiiiia.png" alt="">
-                <p class="name__collab">Nom Etudiant</p>
-                <div class="tag ">Bachelor 1</div>
-            </div>
-            <div class="collab manrope">
-                <img class="collab__pfp" src="assets/img/brand/uiiiiiiiiiia.png" alt="">
-                <p class="name__collab">Nom Etudiant</p>
-                <div class="tag ">Bachelor 1</div>
-            </div>
-        </section>
-        <section class="othersproject">
-            <h2 class="section__title">Découvrez D’autres Projets</h2>
-            <article class="project">
-                <div class="project__img"></div>
-                <div class="project__body">
-                    <div class="project__top">
-                        <p class="project__name">Nom du projet</p>
-                        <div class="project__tags">
-                            <span class="year year__wide">Développement Web</span>
-                            <span class="year">Bachelor 1</span>
-                        </div>
-                    </div>
-                    <p class="project__title">Compétences</p>
-                    <ul class="project__list">
-                        <li class="project__txt">Codage HTML/CSS</li>
-                        <li class="project__txt">JavaScript</li>
-                        <li class="project__txt">PHP</li>
-                    </ul>
-                    <p class="project__title">Description :</p>
-                    <p class="project__txt">Lorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem
-                        ipsumLorem ipsum</p>
-                    <a href="" class="btn">Voir Le GitHub</a>
-                </div>
-            </article>
-        </section>
-    </main>
 
-	<button onclick="window.open('/profiles-feed', '_self')">Retour vers l'accueil</button>
-    
+				<div class="description">
+					<p class="description__title">Description :</p>
+					<p class="description__txt"><?= htmlspecialchars($students['resume'] ?? '') ?></p>
+				</div>
+			</div>
+
+			<div class="description description__full">
+				<p class="skills__title">Compétences :</p>
+				<?php if (empty($studentSkills)): ?>
+					<p class="skills__txt">Aucune compétence renseignée.</p>
+				<?php else: ?>
+					<div class="tags">
+						<?php foreach ($studentSkills as $skill): ?>
+							<span class="tag"><?= htmlspecialchars($skill['skill_name']) ?></span>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+			</div>
+
+			<div class="description description__full">
+				<p class="skills__title">Informations Complémentaires :</p>
+				<?php if (empty($students['portfolio_url']) && empty($students['cv_picture'])): ?>
+					<p class="skills__txt">Aucune information complémentaire.</p>
+				<?php else: ?>
+					<div class="info__links">
+						<?php if (!empty($students['portfolio_url'])): ?>
+							<a class="skills__link" href="<?= htmlspecialchars($students['portfolio_url']) ?>" target="_blank">Portfolio</a>
+						<?php endif; ?>
+						<?php if (!empty($students['cv_picture'])): ?>
+							<a class="skills__link" href="/assets/image/<?= htmlspecialchars($students['cv_picture']) ?>" target="_blank">Voir le CV</a>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+			</div>
+		</div>
+
+		<section class="hero">
+			<h2 class="section__title">Projets</h2>
+			<?php if (empty($projects)): ?>
+				<p class="empty__msg">Aucun projet pour le moment.</p>
+			<?php else: ?>
+				<div class="projects__grid">
+					<?php foreach ($projects as $project): ?>
+						<article class="project" id="project-<?= (int) $project['project_id'] ?>">
+							<div class="project__img">
+								<?php if (!empty($project['project_picture'])): ?>
+									<img src="/assets/image/<?= htmlspecialchars($project['project_picture']) ?>" alt="Projet : <?= htmlspecialchars($project['title']) ?>">
+								<?php endif; ?>
+							</div>
+							<div class="project__body">
+								<div class="project__top">
+									<h3 class="project__name"><?= htmlspecialchars($project['title']) ?></h3>
+									<div class="project__tags">
+										<?php if (!empty($project['specialty_name'])): ?>
+											<span class="year year__wide"><?= htmlspecialchars($project['specialty_name']) ?></span>
+										<?php endif; ?>
+										<?php if (!empty($students['level_name'])): ?>
+											<span class="year"><?= htmlspecialchars($students['level_name']) ?></span>
+										<?php endif; ?>
+									</div>
+								</div>
+
+								<p class="project__title">Compétences :</p>
+								<?php if (empty($project['skills'])): ?>
+									<p class="project__txt">Aucune compétence renseignée.</p>
+								<?php else: ?>
+									<ul class="project__list">
+										<?php foreach ($project['skills'] as $skill): ?>
+											<li class="project__txt"><?= htmlspecialchars($skill['skill_name']) ?></li>
+										<?php endforeach; ?>
+									</ul>
+								<?php endif; ?>
+
+								<p class="project__title">Description :</p>
+								<p class="project__txt"><?= htmlspecialchars($project['description']) ?></p>
+
+								<div class="project__footer">
+									<div class="project__dates">
+										<span>Créé le <?= date('d/m/Y', strtotime($project['creation_date'])) ?></span>
+										<span>Publié le <?= date('d/m/Y', strtotime($project['publication_date'])) ?></span>
+									</div>
+									<div class="project__actions">
+										<?php if (!empty($project['project_url'])): ?>
+											<a href="<?= htmlspecialchars($project['project_url']) ?>" target="_blank" class="btn btn--outline">Voir le projet</a>
+										<?php endif; ?>
+										<?php if (!empty($project['github_url'])): ?>
+											<a href="<?= htmlspecialchars($project['github_url']) ?>" target="_blank" class="btn">Voir le GitHub</a>
+										<?php endif; ?>
+									</div>
+								</div>
+							</div>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</section>
+
+		<?php if (!empty($otherStudents)): ?>
+			<section class="section">
+				<h2 class="section__title">Découvrez d'autres profils</h2>
+				<div class="collabs__grid">
+					<?php foreach ($otherStudents as $other): ?>
+						<a href="/detail?id=<?= (int) $other['student_id'] ?>" class="collab">
+							<img class="collab__pfp" src="/assets/image/<?= htmlspecialchars($other['student_picture']) ?>" alt="Photo de <?= htmlspecialchars($other['full_name']) ?>">
+							<div class="collab__info">
+								<p class="name__collab"><?= htmlspecialchars($other['full_name']) ?></p>
+								<?php if (!empty($other['specialty_name'])): ?>
+									<p class="collab__spe"><?= htmlspecialchars($other['specialty_name']) ?></p>
+								<?php endif; ?>
+							</div>
+							<?php if (!empty($other['level_name'])): ?>
+								<span class="tag tag--dark"><?= htmlspecialchars($other['level_name']) ?></span>
+							<?php endif; ?>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			</section>
+		<?php endif; ?>
+
+		<?php if (!empty($otherProjects)): ?>
+			<section class="othersproject">
+				<h2 class="section__title">Découvrez d'autres projets</h2>
+				<div class="projects__grid">
+					<?php foreach ($otherProjects as $otherProject): ?>
+						<article class="project">
+							<div class="project__img">
+								<?php if (!empty($otherProject['project_picture'])): ?>
+									<img src="/assets/image/<?= htmlspecialchars($otherProject['project_picture']) ?>" alt="Projet : <?= htmlspecialchars($otherProject['title']) ?>">
+								<?php endif; ?>
+							</div>
+							<div class="project__body">
+								<div class="project__top">
+									<h3 class="project__name"><?= htmlspecialchars($otherProject['title']) ?></h3>
+									<div class="project__tags">
+										<?php if (!empty($otherProject['specialty_name'])): ?>
+											<span class="year year__wide"><?= htmlspecialchars($otherProject['specialty_name']) ?></span>
+										<?php endif; ?>
+									</div>
+								</div>
+
+								<p class="project__title">Compétences :</p>
+								<?php if (empty($otherProject['skills'])): ?>
+									<p class="project__txt">Aucune compétence renseignée.</p>
+								<?php else: ?>
+									<ul class="project__list">
+										<?php foreach ($otherProject['skills'] as $skill): ?>
+											<li class="project__txt"><?= htmlspecialchars($skill['skill_name']) ?></li>
+										<?php endforeach; ?>
+									</ul>
+								<?php endif; ?>
+
+								<p class="project__title">Description :</p>
+								<p class="project__txt"><?= htmlspecialchars($otherProject['description']) ?></p>
+
+								<div class="project__footer">
+									<div class="project__dates">
+										<span>Publié le <?= date('d/m/Y', strtotime($otherProject['publication_date'])) ?></span>
+									</div>
+									<div class="project__actions">
+										<a href="/detail?id=<?= (int) $otherProject['student_id'] ?>#project-<?= (int) $otherProject['project_id'] ?>" class="btn">En savoir plus</a>
+									</div>
+								</div>
+							</div>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</section>
+		<?php endif; ?>
+
+		<a href="/profiles-feed" class="btn-back">← Retour aux profils</a>
+	<?php endif; ?>
+</div>
+
 <?php
 renderTemplate('default', [
-	'title' => 'detail',
+	'title' => $fullName,
 	'css' => 'detail',
 	'content' => ob_get_clean(),
 ]);

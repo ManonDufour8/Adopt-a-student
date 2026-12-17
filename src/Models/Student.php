@@ -120,9 +120,14 @@ class Student extends Database
 
   public function getById(int $student_id): ?array
   {
-    $queryExecute = $this->db->prepare(
-      "SELECT * FROM student WHERE student_id = :student_id",
-    );
+    $queryExecute = $this->db->prepare("
+      SELECT student.*, level.level_name, specialty.specialty_name, contract.contract_name
+      FROM student
+      LEFT JOIN level ON student.level_id = level.level_id
+      LEFT JOIN specialty ON student.specialty_id = specialty.specialty_id
+      LEFT JOIN contract ON student.contract_id = contract.contract_id
+      WHERE student.student_id = :student_id
+    ");
     $queryExecute->bindParam(":student_id", $student_id, PDO::PARAM_INT);
     $queryExecute->execute();
     $data = $queryExecute->fetch(PDO::FETCH_ASSOC);
@@ -130,7 +135,22 @@ class Student extends Database
     return $data !== false ? $data : null;
   }
 
-  public function getAllStudents($contract = "", $level = "", $specialty = "" ): array
+  public function getOtherStudents(int $student_id): array
+  {
+    $queryExecute = $this->db->prepare("
+      SELECT student.student_id, student.full_name, student.student_picture, level.level_name, specialty.specialty_name
+      FROM student
+      LEFT JOIN level ON student.level_id = level.level_id
+      LEFT JOIN specialty ON student.specialty_id = specialty.specialty_id
+      WHERE student.student_id != :student_id
+    ");
+    $queryExecute->bindValue(":student_id", $student_id, PDO::PARAM_INT);
+    $queryExecute->execute();
+
+    return $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+  }
+
+  public function getAllStudents($contract = "", $level = "", $specialty = ""): array
   {
     $sql = "SELECT * FROM student
     INNER JOIN level ON student.level_id = level.level_id
@@ -139,15 +159,15 @@ class Student extends Database
     $param = [];
     if (!empty($contract)) {
       $sql .= " AND contract.contract_name = :contract";
-      $param[":contract"] = $contract; 
+      $param[":contract"] = $contract;
     }
     if (!empty($level)) {
       $sql .= " AND level.level_name = :level";
-      $param[":level"] = $level; 
+      $param[":level"] = $level;
     }
     if (!empty($specialty)) {
       $sql .= " AND specialty.specialty_name = :specialty";
-      $param[":specialty"] = $specialty; 
+      $param[":specialty"] = $specialty;
     }
     $queryExecute = $this->db->prepare($sql);
     $queryExecute->execute($param);

@@ -82,7 +82,8 @@ class Project extends Database
     $param = [];
     if (!empty($specialty)) {
       $sql .= " AND specialty.specialty_name = :specialty";
-      $param[":specialty"] = $specialty; 
+
+      $param[":specialty"] = $specialty;
     }
     $queryExecute = $this->db->prepare($sql);
     $queryExecute->execute($param);
@@ -92,11 +93,29 @@ class Project extends Database
   }
 
   public function getByStudentId(int $student_id): ?array {
-    $queryExecute = $this->db->prepare("SELECT * FROM project WHERE student_id = :student_id");
+    $queryExecute = $this->db->prepare("
+      SELECT project.*, specialty.specialty_name
+      FROM project
+      LEFT JOIN specialty ON project.specialty_id = specialty.specialty_id
+      WHERE project.student_id = :student_id
+    ");
     $queryExecute->bindValue(':student_id', $student_id, PDO::PARAM_INT);
     $queryExecute->execute();
     $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 
     return $data ?: null;
+  }
+
+  public function getOtherProjects(int $student_id, int $limit = 2): array {
+    $queryExecute = $this->db->prepare("
+      SELECT project.*, specialty.specialty_name
+      FROM project
+      LEFT JOIN specialty ON project.specialty_id = specialty.specialty_id
+      WHERE project.student_id != :student_id
+    ");
+    $queryExecute->bindValue(':student_id', $student_id, PDO::PARAM_INT);
+    $queryExecute->execute();
+
+    return $queryExecute->fetchAll(PDO::FETCH_ASSOC);
   }
 }

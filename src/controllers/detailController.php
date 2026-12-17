@@ -4,16 +4,17 @@ use Models\Student;
 use Models\Project;
 use Models\Skill;
 
-$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+$id = 0;
+if (!empty($_GET['id'])) {
+    $id = (int) $_GET['id'];
+}
 
 $students = null;
+$studentSkills = [];
 $projects = [];
+$otherStudents = [];
+$otherProjects = [];
 $fullName = 'Étudiant introuvable';
-$hook_sentence = '';
-$resume = '';
-$portfolio_url = '';
-$cv_picture = '';
-$student_picture = '';
 
 
 $skillModel = new Skill();
@@ -31,27 +32,33 @@ if ($id > 0) {
 
     if ($students) {
         $fullName = $students['full_name'] ?? '';
-        $hook_sentence = $students['hook_sentence'] ?? '';
-        $resume = $students['resume'] ?? '';
-        $portfolio_url = $students['portfolio_url'] ?? '';
-        $cv_picture = $students['cv_picture'] ?? '';
-        $student_picture = $students['student_picture'] ?? '';
-    } else {
-        $fullName = 'Étudiant introuvable';
-    }
 
-    $projectModel = new Project();
-    $projects = $projectModel->getByStudentId($id) ?: [];
+        $skillModel = new Skill();
+        $studentSkills = $skillModel->getSkillsByStudentId($id);
+
+        $projectModel = new Project();
+        $rawProjects = $projectModel->getByStudentId($id) ?: [];
+
+        foreach ($rawProjects as $project) {
+            $project['skills'] = $skillModel->getSkillsByProjectId((int) $project['project_id']);
+            $projects[] = $project;
+        }
+
+        $otherStudents = $studentModel->getOtherStudents($id, 2);
+
+        $rawOtherProjects = $projectModel->getOtherProjects($id, 2);
+        foreach ($rawOtherProjects as $otherProject) {
+            $otherProject['skills'] = $skillModel->getSkillsByProjectId((int) $otherProject['project_id']);
+            $otherProjects[] = $otherProject;
+        }
+    }
 }
 
 renderView('detail', [
     'students' => $students,
+    'studentSkills' => $studentSkills,
     'projects' => $projects,
+    'otherStudents' => $otherStudents,
+    'otherProjects' => $otherProjects,
     'fullName' => $fullName,
-    'hook_sentence' => $hook_sentence,
-    'resume' => $resume,
-    'portfolio_url' => $portfolio_url,
-    'cv_picture' => $cv_picture,
-    'student_picture' => $student_picture,
-    'projectsList' => $projectsList
 ]);
