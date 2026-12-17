@@ -5,8 +5,7 @@ namespace Models;
 use Exception;
 use PDO;
 
-class Student extends Database
-{
+class Student extends Database{
   private int $student_id;
   private string $student_picture;
   private string $full_name;
@@ -155,4 +154,16 @@ class Student extends Database
 
     return $data;
   }
+
+  public function filterStudents(int $specialtyId, int $levelId, int $skillId, int $contractId): array {
+    $queryExecute = $this->db->prepare("SELECT st.student_id, st.full_name, st.student_picture, st.hook_sentence, st.resume,st.portfolio_url, st.cv_picture, sp.specialty_name, lv.level_name, sk.skill_name, ct.contract_name FROM student st INNER JOIN specialty sp ON st.specialty_id = sp.specialty_id INNER JOIN level lv ON st.level_id = lv.level_id INNER JOIN skill sk ON st.skill_id = sk.skill_id INNER JOIN contract ct ON st.contract_id = ct.contract_id WHERE st.specialty_id = :specialty_id AND st.level_id = :level_id AND st.skill_id = :skill_id AND st.contract_id = :contract_id ORDER BY st.student_id DESC");
+
+    $queryExecute->bindValue(':specialty_id', $specialtyId, PDO::PARAM_INT);
+    $queryExecute->bindValue(':level_id', $levelId, PDO::PARAM_INT);
+    $queryExecute->bindValue(':skill_id', $skillId, PDO::PARAM_INT);
+    $queryExecute->bindValue(':contract_id', $contractId, PDO::PARAM_INT);
+    $queryExecute->execute();
+
+    return $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+}
 }

@@ -5,19 +5,12 @@ namespace Models;
 use Exception;
 use PDO;
 
-class Specialty extends Database
-{
+class Specialty extends Database{
   private int $specialty_id;
   private string $specialty_name;
 
-  public function getSpecialtyId(): int
-  {
-    return $this->specialty_id;
-  }
-  public function getSpecialtyName(): string
-  {
-    return $this->specialty_name;
-  }
+  public function getSpecialtyId(): int{return $this->specialty_id;}
+  public function getSpecialtyName(): string{return $this->specialty_name;}
 
   public function setSpecialtyName(string $value): void
   {
