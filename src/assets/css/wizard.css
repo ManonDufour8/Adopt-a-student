@@ -1,0 +1,328 @@
+:root {
+    --dev: #1C4E6D;
+    --design: #8B1A4A;
+    --dev__dark: #0B324A;
+    --detail: #F1FAFF;
+    --error: #B91C1C;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #F4F7FB;
+    color: #1A2433;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    padding: 2rem 1rem 3rem 1rem;
+}
+
+h1,
+form,
+.research-results,
+.button {
+    width: 100%;
+    max-width: 25rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 1.35rem 1.25rem;
+    background: linear-gradient(135deg, var(--dev__dark), var(--dev));
+    color: white;
+    border: 2px solid var(--dev);
+    border-bottom: none;
+    border-radius: 1rem 1rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+form {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 1.25rem;
+    background-color: white;
+    border: 2px solid var(--dev);
+    border-top: none;
+    border-radius: 0 0 1rem 1rem;
+    box-shadow: 0 10px 25px rgba(11, 50, 74, 0.14);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.select-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    background-color: var(--detail);
+    border: 1px solid #C5D6E4;
+    border-radius: 0.75rem;
+    padding: 0.9rem 1rem;
+}
+
+.select-container label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--dev);
+}
+
+.select-container select {
+    width: 100%;
+    padding: 0.55rem 2.2rem 0.55rem 0.75rem;
+    border: 2px solid #C5D6E4;
+    border-radius: 0.5rem;
+    background-color: white;
+    color: #1A2433;
+    font-size: 0.9rem;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231C4E6D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+}
+
+.select-container select:focus {
+    outline: none;
+    border-color: var(--dev);
+}
+
+.style-error {
+    color: var(--error);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin: 0.25rem 0 0 0;
+}
+
+.style-error--global {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.25rem;
+}
+
+.button-container button {
+    width: 100%;
+    padding: 0.65rem 1.4rem;
+    border: 2px solid var(--dev);
+    border-radius: 0.5rem;
+    background-color: var(--dev);
+    color: white;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.button button {
+    padding: 0.65rem 1.4rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: var(--dev__dark);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button-container button:hover,
+.button button:hover,
+.card-link:hover {
+    opacity: 0.85;
+}
+
+.research-results {
+    margin-top: 2rem;
+}
+
+.research-results > h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--dev);
+    margin: 0 0 1rem 0;
+}
+
+.research-results > p {
+    background-color: white;
+    border: 2px solid var(--dev);
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    color: #4A5A6A;
+}
+
+.students-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.student-card {
+    background: linear-gradient(135deg, var(--dev__dark), var(--dev));
+    border: 2px solid var(--dev);
+    border-radius: 1rem;
+    padding-top: 3.25rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(11, 50, 74, 0.08);
+}
+
+.card-body {
+    background-color: var(--detail);
+    color: #1A2433;
+    border-radius: 0.85rem 0.85rem 0 0;
+    padding: 0.9rem 1rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.card-avatar-wrap {
+    flex-shrink: 0;
+    width: 5rem;
+    height: 5rem;
+    margin-top: -2.9rem;
+}
+
+.student-card img {
+    display: block;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: black;
+    border: 3px solid var(--detail);
+}
+
+.card-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dev);
+    line-height: 1.25;
+}
+
+.card-level {
+    flex-shrink: 0;
+    background-color: var(--dev__dark);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 1rem;
+    white-space: nowrap;
+}
+
+.card-description {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #1A2433;
+}
+
+.card-description p {
+    margin: 0 0 0.45rem 0;
+}
+
+.card-description p:last-child {
+    margin-bottom: 0;
+}
+
+.card-footer {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.card-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.card-tag {
+    background-color: var(--dev);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 1rem;
+    white-space: nowrap;
+}
+
+.card-link {
+    display: inline-block;
+    background-color: var(--dev);
+    border: 2px solid var(--dev);
+    color: white;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.45rem 0.95rem;
+    border-radius: 0.5rem;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    h1,
+    form,
+    .research-results,
+    .button {
+        max-width: 56rem;
+    }
+
+    form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .button-container {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+
+    .button-container button {
+        width: auto;
+    }
+
+    .students-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}

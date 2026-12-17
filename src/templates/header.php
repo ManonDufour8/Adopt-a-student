@@ -1,17 +1,23 @@
-<header class="header">
-    <div class="lamanuphone">
-        <img class="lamanuphonelogo" src="/assets/image/lamanutel.svg" alt="">
-    </div>
-    <nav class="nav">
-        <div class="nav__icon">
-            <a href="index"><img src="/assets/image/flash_galerie.svg" alt="" class="icon"></a>
-            <a href="profiles-feed"><img src="/assets/image/profils.svg" alt="" class="icon"></a>
-            <a href="projects-feed"><img src="/assets/image/projects.svg" alt="" class="icon"></a>
-            <a href="wizard"><img src="/assets/image/contacts.svg" alt="" class="icon"></a>
+    <header class="header">
+        <div class="lamanuphone">
+            <img class="lamanuphonelogo" src="../assets/image/brand/lamanutel.svg" alt="La Manu">
         </div>
-
-        <div class="nav__account">
-            <a href="register"><img src="/assets/image/compte.svg" alt="" class="icon"></a>
+        <div class="lamanupc">
+            <img class="lamanupclogo" src="../assets/image/brand/Logo_La_Manu_blanc_sans_baseline2x.png" alt="">
         </div>
-    </nav>
-</header>
+        <nav class="nav">
+            <div class="nav__icon">
+                <a href=""><img src="../assets/image/brand/Flashs & Galerie.svg" alt="Flashs et galerie"
+                        class="icon icon__tel"><span class="nav__text manrope">Home</span></a>
+                <a href=""><img src="../assets/image/brand/profils.svg" alt="Profils" class="icon icon__tel"><span
+                        class="nav__text manrope">Profils</span></a>
+                <a href=""><img src="../assets/image/brand/projects.svg" alt="Projets" class="icon icon__tel"><span
+                        class="nav__text manrope">Projets</span></a>
+                <a href=""><img src="../assets/image/brand/contacts.svg" alt="Contacts" class="icon icon__tel"><span
+                        class="nav__text manrope">Contact</span></a>
+            </div>
+            <div class="nav__account">
+                <a href=""><img src="../assets/image/brand/compte.svg" alt="Compte" class="icon"></a>
+            </div>
+        </nav>
+    </header>
