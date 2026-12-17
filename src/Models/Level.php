@@ -31,4 +31,13 @@ class Level extends Database{
 
     return $data;
   }
+  
+  public function getLevelById(int $level_id): array {
+    $queryExecute = $this->db->prepare("SELECT * FROM level WHERE `level_id` = :level_id");
+    $queryExecute->bindValue(':level_id', $level_id, PDO::PARAM_INT);
+    $queryExecute->execute();
+    $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+
+    return $data;
+  }
 }
