@@ -15,9 +15,9 @@
         <div class="footer__block">
             <p class="footer__big">Nos réseaux sociaux</p>
             <div class="footer__social">
-                <a href=""><img class="footer__icon" src="../assets/image/brand/tiktok.svg" alt="TikTok"></a>
-                <a href=""><img class="footer__icon" src="../assets/image/brand/facebook.svg" alt="Facebook"></a>
-                <a href=""><img class="footer__icon" src="../assets/image/brand/insta.svg" alt="Instagram"></a>
+                <a href="https://www.tiktok.com/@lamanuformation" target="_blank"><img class="footer__icon" src="../assets/image/brand/tiktok.svg" alt="TikTok"></a>
+                <a href="https://www.facebook.com/LaManuFormation/videos/" target="_blank"><img class="footer__icon" src="../assets/image/brand/facebook.svg" alt="Facebook"></a>
+                <a href="https://www.instagram.com/lamanu.compiegne/" target="_blank"><img class="footer__icon" src="../assets/image/brand/insta.svg" alt="Instagram"></a>
             </div>
         </div>
     </footer>
