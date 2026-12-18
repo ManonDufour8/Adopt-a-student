@@ -1,6 +1,6 @@
 <div class="project-card__img">
 	<?php if (!empty($project['project_picture'])): ?>
-		<img src="/assets/image/<?= htmlspecialchars($project['project_picture']) ?>" alt="Projet : <?= htmlspecialchars($project['title']) ?>">
+		<img src="/assets/image/projects/<?= htmlspecialchars($project['project_picture']) ?>" alt="Projet : <?= htmlspecialchars($project['title']) ?>">
 	<?php endif; ?>
 </div>
 

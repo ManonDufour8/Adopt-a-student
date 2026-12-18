@@ -25,7 +25,7 @@
 
 					<div class="card__body">
 						<div class="card__header">
-							<img class="card__avatar" src="/assets/image/<?= htmlspecialchars($student['student_picture'] ?? '') ?>" alt="Photo de <?= htmlspecialchars($student['full_name'] ?? 'Étudiant') ?>">
+							<img class="card__avatar" src="/assets/image/students/<?= htmlspecialchars($student['student_picture'] ?? '') ?>" alt="Photo de <?= htmlspecialchars($student['full_name'] ?? 'Étudiant') ?>">
 							<div class="card__identity">
 								<h2 class="card__name"><?= htmlspecialchars($student['full_name'] ?? '') ?></h2>
 								<p class="card__specialty"><?= htmlspecialchars($student['specialty_name'] ?? 'Non renseignée') ?></p>

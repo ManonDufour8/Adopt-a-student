@@ -141,7 +141,7 @@ $contractLabels = [
                                 <div class="card-avatar-wrap">
                                     <?php if (!empty($student['student_picture'])) : ?>
                                         <img
-                                            src="/assets/image/<?= htmlspecialchars($student['student_picture']) ?>"
+                                            src="/assets/image/students/<?= htmlspecialchars($student['student_picture']) ?>"
                                             alt="<?= htmlspecialchars($student['full_name'] ?? 'Étudiant') ?>"
                                         >
                                     <?php else : ?>

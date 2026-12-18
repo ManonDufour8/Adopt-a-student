@@ -1,5 +1,5 @@
 			<div class="student__card">
-				<img class="student__pfp" src="/assets/image/<?= htmlspecialchars($students['student_picture']) ?>" alt="Photo de <?= htmlspecialchars($fullName) ?>">
+				<img class="student__pfp" src="/assets/image/students/<?= htmlspecialchars($students['student_picture']) ?>" alt="Photo de <?= htmlspecialchars($fullName) ?>">
 
 				<div class="student__card__top">
 					<div class="student__name">

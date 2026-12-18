@@ -3,7 +3,7 @@
 <div class="profile-card__inner">
 	<img
 		class="profile-card__pfp"
-		src="/assets/image/<?= htmlspecialchars($student['student_picture']) ?>"
+		src="/assets/image/students/<?= htmlspecialchars($student['student_picture']) ?>"
 		alt="Photo de <?= htmlspecialchars($student['full_name']) ?>">
 
 	<div class="profile-card__top">

@@ -36,7 +36,7 @@ $theme = getSpecialtyTheme($students['specialty_name'] ?? '');
 				<div class="collabs__grid">
 					<?php foreach ($otherStudents as $other): ?>
 						<a href="/detail?id=<?= (int) $other["student_id"] ?>" class="collab <?= getSpecialtyTheme($other["specialty_name"] ?? '') ?>">
-							<img class="collab__pfp" src="/assets/image/<?= htmlspecialchars(
+							<img class="collab__pfp" src="/assets/image/students/<?= htmlspecialchars(
          $other["student_picture"],
        ) ?>" alt="Photo de <?= htmlspecialchars($other["full_name"]) ?>">
 							<div class="collab__info">
@@ -62,7 +62,7 @@ $theme = getSpecialtyTheme($students['specialty_name'] ?? '');
 						<article class="project <?= getSpecialtyTheme($otherProject["specialty_name"] ?? '') ?>">
 							<div class="project__img">
 								<?php if (!empty($otherProject["project_picture"])): ?>
-									<img src="/assets/image/<?= htmlspecialchars($otherProject["project_picture"]) ?>" alt="Projet : <?= htmlspecialchars($otherProject["title"]) ?>">
+									<img src="/assets/image/projects/<?= htmlspecialchars($otherProject["project_picture"]) ?>" alt="Projet : <?= htmlspecialchars($otherProject["title"]) ?>">
 								<?php endif; ?>
 							</div>
 							<div class="project__body">

@@ -2,7 +2,7 @@
 						<article class="project <?= getSpecialtyTheme($project['specialty_name'] ?? '') ?>" id="project-<?= (int) $project['project_id'] ?>">
 							<div class="project__img">
 								<?php if (!empty($project['project_picture'])): ?>
-									<img src="/assets/image/<?= htmlspecialchars($project['project_picture']) ?>" alt="Projet : <?= htmlspecialchars($project['title']) ?>">
+									<img src="/assets/image/projects/<?= htmlspecialchars($project['project_picture']) ?>" alt="Projet : <?= htmlspecialchars($project['title']) ?>">
 								<?php endif; ?>
 							</div>
 							<div class="project__body">
