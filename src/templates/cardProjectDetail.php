@@ -1,5 +1,5 @@
 					<?php foreach ($projects as $project): ?>
-						<article class="project" id="project-<?= (int) $project['project_id'] ?>">
+						<article class="project <?= getSpecialtyTheme($project['specialty_name'] ?? '') ?>" id="project-<?= (int) $project['project_id'] ?>">
 							<div class="project__img">
 								<?php if (!empty($project['project_picture'])): ?>
 									<img src="/assets/image/<?= htmlspecialchars($project['project_picture']) ?>" alt="Projet : <?= htmlspecialchars($project['title']) ?>">

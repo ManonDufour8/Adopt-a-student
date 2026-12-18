@@ -176,8 +176,8 @@ form {
 }
 
 .student-card {
-    background: linear-gradient(135deg, var(--dev__dark), var(--dev));
-    border: 2px solid var(--dev);
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme));
+    border: 2px solid var(--theme);
     border-radius: 1rem;
     padding-top: 3.25rem;
     overflow: hidden;
@@ -187,7 +187,7 @@ form {
 }
 
 .card-body {
-    background-color: var(--detail);
+    background-color: var(--theme-light);
     color: #1A2433;
     border-radius: 0.85rem 0.85rem 0 0;
     padding: 0.9rem 1rem 1rem 1rem;
@@ -218,7 +218,7 @@ form {
     border-radius: 50%;
     object-fit: cover;
     background-color: black;
-    border: 3px solid var(--detail);
+    border: 3px solid var(--theme-light);
 }
 
 .card-identity {
@@ -230,13 +230,13 @@ form {
     margin: 0;
     font-size: 1.1rem;
     font-weight: 700;
-    color: var(--dev);
+    color: var(--theme);
     line-height: 1.25;
 }
 
 .card-level {
     flex-shrink: 0;
-    background-color: var(--dev__dark);
+    background-color: var(--theme-dark);
     color: white;
     font-size: 0.75rem;
     font-weight: 600;
@@ -278,7 +278,7 @@ form {
 }
 
 .card-tag {
-    background-color: var(--dev);
+    background-color: var(--theme);
     color: white;
     font-size: 0.75rem;
     font-weight: 600;
@@ -289,8 +289,8 @@ form {
 
 .card-link {
     display: inline-block;
-    background-color: var(--dev);
-    border: 2px solid var(--dev);
+    background-color: var(--theme);
+    border: 2px solid var(--theme);
     color: white;
     text-decoration: none;
     font-size: 0.82rem;

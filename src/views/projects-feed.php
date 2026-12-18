@@ -58,7 +58,7 @@
 		<?php else: ?>
 			<div class="projects__feed">
 				<?php foreach ($projects as $project) { ?>
-					<article class="project-card">
+					<article class="project-card <?= getSpecialtyTheme($project['specialty_name'] ?? '') ?>">
 						<?php include 'templates/cardProject.php'; ?>
 					</article>
 				<?php } ?>
@@ -73,6 +73,7 @@
 renderTemplate('default', [
 	'title' => 'Liste des projets',
 	'css' => 'projects-feed',
+	'theme' => !empty($specialty) ? getSpecialtyTheme($specialty) : 'theme-dev',
 	'content' => ob_get_clean(),
 ]);
 ?>

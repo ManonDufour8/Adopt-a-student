@@ -135,7 +135,7 @@ $contractLabels = [
         <?php else : ?>
             <div class="students-list">
                 <?php foreach ($students as $student) : ?>
-                    <article class="student-card">
+                    <article class="student-card <?= getSpecialtyTheme($student['specialty_name'] ?? '') ?>">
                         <div class="card-body">
                             <div class="card-header">
                                 <div class="card-avatar-wrap">

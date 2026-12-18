@@ -14,7 +14,7 @@
 	<title>Document<?= isset($title) ? ' - ' . $title : '' ?></title>
 </head>
 
-<body>
+<body class="<?= htmlspecialchars($theme ?? 'theme-dev') ?>">
 	<?php renderTemplate('header')?>
 	<main>
 		<?= $content ?>

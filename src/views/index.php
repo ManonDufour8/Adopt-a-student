@@ -15,7 +15,7 @@
 			</div>
 
 			<?php if (!empty($student)): ?>
-				<article class="card">
+				<article class="card <?= getSpecialtyTheme($student['specialty_name'] ?? '') ?>">
 					<div class="card__top">
 						<span class="card__badge">Profil à découvrir</span>
 						<?php if (!empty($student['level_name'])): ?>

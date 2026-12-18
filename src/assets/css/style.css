@@ -20,29 +20,29 @@ main {
 
 :root,
 .theme-dev {
-    --dev: #1c4e6d;
-    --dev__dark: #0b324a;
+    --dev: #1C4E6D;
+    --dev__dark: #0B324A;
     --design: #c94282;
     --design__dark: #974b72;
     --market: #72b6a8;
     --market__dark: #4f8a7e;
-    --detail: #f1faff;
+    --detail: #F1FAFF;
     --details: #313030;
-    --theme: #1c4e6d;
-    --theme-dark: #0b324a;
-    --theme-light: #f1faff;
+    --theme: #1C4E6D;
+    --theme-dark: #0B324A;
+    --theme-light: #F1FAFF;
 }
 
 .theme-design {
     --theme: #c94282;
     --theme-dark: #974b72;
-    --theme-light: #fdf2f7;
+    --theme-light: #FDF2F7;
 }
 
 .theme-market {
     --theme: #4f8a7e;
     --theme-dark: #376b60;
-    --theme-light: #f0f9f7;
+    --theme-light: #F0F9F7;
 }
 
 .manrope {
@@ -56,12 +56,11 @@ a {
 }
 
 .header {
-    height: 4.5rem;
+    height: 6rem;
     width: 100%;
     background-color: var(--theme);
     display: flex;
     align-items: center;
-
 }
 
 .nav {
@@ -168,7 +167,7 @@ a {
 
 .footer__text {
     font-weight: 300;
-    color: #d5dee3;
+    color: rgba(255, 255, 255, 0.85);
 }
 
 
@@ -189,7 +188,7 @@ a {
     margin: 0.5rem;
     font-size: small;
     font-weight: 300;
-    color: #d5dee3;
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .footer__social {
