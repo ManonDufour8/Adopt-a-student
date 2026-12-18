@@ -1,6 +1,9 @@
-<?php ob_start(); ?>
+<?php
+ob_start();
+$theme = getSpecialtyTheme($students['specialty_name'] ?? '');
+?>
 
-<div class="student">
+<div class="student <?= $theme ?>">
 	<?php if (empty($students)): ?>
 		<div class="detail__empty">
 			<h1>Étudiant introuvable</h1>
@@ -32,7 +35,7 @@
 				<h2 class="section__title">Découvrez d'autres profils</h2>
 				<div class="collabs__grid">
 					<?php foreach ($otherStudents as $other): ?>
-						<a href="/detail?id=<?= (int) $other["student_id"] ?>" class="collab">
+						<a href="/detail?id=<?= (int) $other["student_id"] ?>" class="collab <?= getSpecialtyTheme($other["specialty_name"] ?? '') ?>">
 							<img class="collab__pfp" src="/assets/image/<?= htmlspecialchars(
          $other["student_picture"],
        ) ?>" alt="Photo de <?= htmlspecialchars($other["full_name"]) ?>">
@@ -56,7 +59,7 @@
 				<h2 class="section__title">Découvrez d'autres projets</h2>
 				<div class="projects__grid">
 					<?php foreach ($otherProjects as $otherProject): ?>
-						<article class="project">
+						<article class="project <?= getSpecialtyTheme($otherProject["specialty_name"] ?? '') ?>">
 							<div class="project__img">
 								<?php if (!empty($otherProject["project_picture"])): ?>
 									<img src="/assets/image/<?= htmlspecialchars($otherProject["project_picture"]) ?>" alt="Projet : <?= htmlspecialchars($otherProject["title"]) ?>">
@@ -83,6 +86,7 @@
 <?php renderTemplate("default", [
   "title" => $fullName,
   "css" => "detail",
+  "theme" => $theme,
   "content" => ob_get_clean(),
 ]);
 ?>

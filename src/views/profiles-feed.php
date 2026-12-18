@@ -79,7 +79,7 @@
 		<?php else: ?>
 			<div class="profiles__feed">
 				<?php foreach ($all_stud as $student) { ?>
-					<article class="profile-card">
+					<article class="profile-card <?= getSpecialtyTheme($student['specialty_name'] ?? '') ?>">
 						<?php include 'templates/cardProfile.php'; ?>
 					</article>
 				<?php } ?>
@@ -94,6 +94,7 @@
 renderTemplate('default', [
 	'title' => 'Liste des profils',
 	'css' => 'profiles-feed',
+	'theme' => !empty($specialty) ? getSpecialtyTheme($specialty) : 'theme-dev',
 	'content' => ob_get_clean(),
 ]);
 ?>

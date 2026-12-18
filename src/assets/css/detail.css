@@ -26,14 +26,14 @@ html {
     margin-top: 4rem;
     padding: 2rem;
     background-color: white;
-    border: 2px solid var(--dev);
+    border: 2px solid var(--theme);
     border-radius: 1rem;
     text-align: center;
     box-shadow: 0 4px 14px rgba(11, 50, 74, 0.08);
 }
 
 .detail__empty h1 {
-    color: var(--dev);
+    color: var(--theme);
     margin-bottom: 0.75rem;
 }
 
@@ -44,7 +44,7 @@ html {
 .banner__student {
     width: 100%;
     height: 10rem;
-    background: linear-gradient(135deg, var(--dev__dark), var(--dev));
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme));
 }
 
 .student__detail__back,
@@ -56,13 +56,13 @@ html {
 }
 
 .othersproject .project__actions {
-  margin-top: 1.5rem;
+    margin-top: 1.5rem;
 }
 
 .student__detail__back {
     margin-top: -5rem;
     border-radius: 1rem;
-    background-color: var(--dev__dark);
+    background-color: var(--theme-dark);
     color: white;
     display: flex;
     flex-direction: column;
@@ -73,7 +73,7 @@ html {
 .student__card {
     margin: 1.5rem 1rem 1rem 1rem;
     border-radius: 0.9rem;
-    background-color: var(--detail);
+    background-color: var(--theme-light);
     position: relative;
     padding-bottom: 0.5rem;
 }
@@ -100,7 +100,7 @@ html {
 .student__name__txt {
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--dev);
+    color: var(--theme);
 }
 
 .student__speciality {
@@ -126,11 +126,11 @@ html {
 }
 
 .year {
-    background-color: var(--dev__dark);
+    background-color: var(--theme-dark);
 }
 
 .category {
-    background-color: var(--dev);
+    background-color: var(--theme);
 }
 
 .description {
@@ -145,7 +145,7 @@ html {
     font-size: 0.95rem;
     font-weight: 700;
     margin-bottom: 0.35rem;
-    color: var(--dev);
+    color: var(--theme);
 }
 
 .description__txt {
@@ -190,13 +190,13 @@ html {
 .tag {
     padding: 0.3rem 0.75rem;
     border-radius: 1rem;
-    background-color: var(--dev);
+    background-color: var(--theme);
     color: white;
     font-size: 0.8rem;
 }
 
 .tag--dark {
-    background-color: var(--dev__dark);
+    background-color: var(--theme-dark);
     margin-left: auto;
 }
 
@@ -210,7 +210,7 @@ html {
     font-size: 1.3rem;
     font-weight: 800;
     margin-bottom: 0.85rem;
-    color: var(--dev);
+    color: var(--theme);
 }
 
 .empty__msg {
@@ -225,10 +225,10 @@ html {
 }
 
 .project {
-    border: 2px solid var(--dev);
+    border: 2px solid var(--theme);
     border-radius: 1rem;
     overflow: hidden;
-    background-color: var(--dev__dark);
+    background-color: var(--theme-dark);
     display: flex;
     flex-direction: column;
     box-shadow: 0 4px 14px rgba(11, 50, 74, 0.08);
@@ -236,7 +236,7 @@ html {
 
 .project__img {
     height: 8.5rem;
-    background: linear-gradient(135deg, var(--dev__dark), var(--dev));
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme));
     overflow: hidden;
 }
 
@@ -248,7 +248,7 @@ html {
 }
 
 .project__body {
-    background-color: var(--detail);
+    background-color: var(--theme-light);
     padding: 1rem;
     border-radius: 0.85rem 0.85rem 0 0;
     display: flex;
@@ -265,7 +265,7 @@ html {
 .project__name {
     font-size: 1.15rem;
     font-weight: 700;
-    color: var(--dev);
+    color: var(--theme);
 }
 
 .project__tags {
@@ -279,7 +279,7 @@ html {
     margin-bottom: 0.25rem;
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--dev);
+    color: var(--theme);
 }
 
 .project__list {
@@ -320,8 +320,8 @@ html {
 .btn {
     padding: 0.45rem 0.95rem;
     border-radius: 0.5rem;
-    background-color: var(--dev);
-    border: 2px solid var(--dev);
+    background-color: var(--theme);
+    border: 2px solid var(--theme);
     color: white;
     font-size: 0.82rem;
     font-weight: 700;
@@ -329,7 +329,7 @@ html {
 
 .btn--outline {
     background-color: transparent;
-    color: var(--dev);
+    color: var(--theme);
 }
 
 .btn:hover,
@@ -349,10 +349,10 @@ html {
     padding: 0.65rem 1rem;
     border-radius: 1.25rem;
     gap: 0.85rem;
-    background-color: var(--detail);
+    background-color: var(--theme-light);
     display: flex;
     align-items: center;
-    border: 2px solid var(--dev);
+    border: 2px solid var(--theme);
     color: #1A2433;
     box-shadow: 0 4px 12px rgba(28, 78, 109, 0.08);
 }
@@ -370,7 +370,7 @@ html {
 .name__collab {
     font-size: 1rem;
     font-weight: 700;
-    color: var(--dev);
+    color: var(--theme);
 }
 
 .collab__spe {
@@ -382,7 +382,7 @@ html {
     margin-top: 2rem;
     padding: 0.65rem 1.4rem;
     border-radius: 0.5rem;
-    background-color: var(--dev__dark);
+    background-color: var(--theme-dark);
     color: white;
     font-size: 0.9rem;
     font-weight: 700;

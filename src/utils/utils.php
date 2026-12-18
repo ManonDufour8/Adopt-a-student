@@ -12,3 +12,13 @@ function renderView($path, $data = []) { // charge un view (page)
 	extract($data);
 	require "views/$path.php";
 }
+
+function getSpecialtyTheme($specialtyName) {
+	if ($specialtyName == 'Création / Design') {
+		return 'theme-design';
+	}
+	if ($specialtyName == 'Marketing Digital') {
+		return 'theme-market';
+	}
+	return 'theme-dev';
+}

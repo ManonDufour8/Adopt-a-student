@@ -32,7 +32,7 @@ main {
 
 .feed__banner {
     width: 100%;
-    background: linear-gradient(135deg, var(--dev__dark), var(--dev));
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme));
     color: white;
     padding: 2rem 0 3.75rem 0;
     display: flex;
@@ -83,7 +83,7 @@ main {
 .filters__label {
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--dev__dark);
+    color: var(--theme-dark);
 }
 
 .filters__tabs {
@@ -183,7 +183,7 @@ main {
 
 .filters__select:focus {
     outline: none;
-    border-color: var(--dev);
+    border-color: var(--theme);
 }
 
 .filters__actions {
@@ -207,7 +207,7 @@ main {
 
 .feed__empty {
     background-color: white;
-    border: 2px solid var(--dev);
+    border: 2px solid var(--theme);
     border-radius: 1rem;
     padding: 2rem;
     text-align: center;
@@ -221,10 +221,10 @@ main {
 }
 
 .profile-card {
-    border: 2px solid var(--dev);
+    border: 2px solid var(--theme);
     border-radius: 1rem;
     overflow: hidden;
-    background-color: var(--dev__dark);
+    background-color: var(--theme-dark);
     display: flex;
     flex-direction: column;
     box-shadow: 0 4px 14px rgba(11, 50, 74, 0.08);
@@ -232,11 +232,11 @@ main {
 
 .profile-card__banner {
     height: 4.5rem;
-    background: linear-gradient(135deg, var(--dev__dark), var(--dev));
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme));
 }
 
 .profile-card__inner {
-    background-color: var(--detail);
+    background-color: var(--theme-light);
     border-radius: 0.85rem 0.85rem 0 0;
     padding: 0.9rem 1rem 1rem 1rem;
     position: relative;
@@ -250,7 +250,7 @@ main {
     width: 5rem;
     border-radius: 50%;
     background-color: black;
-    border: 3px solid var(--detail);
+    border: 3px solid var(--theme-light);
     position: absolute;
     left: 1rem;
     top: -2.5rem;
@@ -269,7 +269,7 @@ main {
 .profile-card__name {
     font-size: 1.1rem;
     font-weight: 700;
-    color: var(--dev);
+    color: var(--theme);
 }
 
 .profile-card__specialty {
@@ -295,11 +295,11 @@ main {
 }
 
 .year {
-    background-color: var(--dev__dark);
+    background-color: var(--theme-dark);
 }
 
 .category {
-    background-color: var(--dev);
+    background-color: var(--theme);
 }
 
 .profile-card__hook {
@@ -319,8 +319,8 @@ main {
     display: inline-block;
     padding: 0.45rem 0.95rem;
     border-radius: 0.5rem;
-    background-color: var(--dev);
-    border: 2px solid var(--dev);
+    background-color: var(--theme);
+    border: 2px solid var(--theme);
     color: white;
     font-size: 0.82rem;
     font-weight: 700;
@@ -329,7 +329,7 @@ main {
 
 .btn--outline {
     background-color: transparent;
-    color: var(--dev);
+    color: var(--theme);
 }
 
 .btn-back {
@@ -337,7 +337,7 @@ main {
     margin-top: 2rem;
     padding: 0.65rem 1.4rem;
     border-radius: 0.5rem;
-    background-color: var(--dev__dark);
+    background-color: var(--theme-dark);
     color: white;
     font-size: 0.9rem;
     font-weight: 700;

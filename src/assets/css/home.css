@@ -107,8 +107,8 @@ main {
 
 .card {
     width: 100%;
-    background: linear-gradient(135deg, var(--dev__dark), var(--dev));
-    border: 2px solid var(--dev);
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme));
+    border: 2px solid var(--theme);
     border-radius: 1rem;
     overflow: hidden;
     box-shadow: 0 10px 25px rgba(11, 50, 74, 0.14);
@@ -129,7 +129,7 @@ main {
 
 .card__pill {
     background-color: white;
-    color: var(--dev__dark);
+    color: var(--theme-dark);
     font-size: 0.75rem;
     font-weight: 700;
     padding: 0.2rem 0.65rem;
@@ -137,7 +137,7 @@ main {
 }
 
 .card__body {
-    background-color: var(--detail);
+    background-color: var(--theme-light);
     border-radius: 0.85rem 0.85rem 0 0;
     padding: 1.25rem;
     display: flex;
@@ -166,7 +166,7 @@ main {
 }
 
 .card__name {
-    color: var(--dev);
+    color: var(--theme);
     font-size: 1.15rem;
     font-weight: 700;
 }
@@ -190,6 +190,8 @@ main {
 
 .card__btn {
     width: 100%;
+    background-color: var(--theme);
+    border-color: var(--theme);
 }
 
 @media (min-width: 768px) {
